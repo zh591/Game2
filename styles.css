@@ -1,0 +1,76 @@
+/* 自适应布局 + 安全区 + 触控优化 */
+:root{
+  --font: clamp(14px, 1.8vw, 18px);
+  --gap: clamp(8px, 1.2vw, 16px);
+  --fg: #e6e6e6;
+  --fg-dim: #b8c0c2;
+  --bg: #0b0c10; /* 深色背景 */
+  --chip: #14181e;
+  --chip-border: rgba(255,255,255,.08);
+  --shadow: rgba(0,0,0,.55);
+  --glass: rgba(255,255,255,.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; font-size:var(--font); background:var(--bg); color:var(--fg);}
+.app{min-height:100vh;}
+@supports(height: 100svh){ .app{min-height:100svh;} }
+
+.safe{
+  padding:
+    calc(env(safe-area-inset-top, 0px) + var(--gap))
+    calc(env(safe-area-inset-right, 0px) + var(--gap))
+    calc(env(safe-area-inset-bottom, 0px) + var(--gap))
+    calc(env(safe-area-inset-left, 0px) + var(--gap));
+}
+
+#gameLayer{
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 2*var(--gap));
+  background: radial-gradient(1000px 800px at 50% 60%, #10131a, #07090c 70%, #030407 100%);
+  overflow: hidden;
+  touch-action: none;     /* 禁止默认滚动/缩放手势干扰游戏 */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  border-radius: 18px;
+  box-shadow:
+    0 10px 30px var(--shadow),
+    inset 0 0 120px rgba(0,0,0,.35);
+}
+
+#gameCanvas{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  display:block;
+}
+
+/* HUD */
+#hud{
+  position:absolute;
+  left:0; right:0; top:0;
+  display:flex; gap:10px; padding:10px;
+  pointer-events:none;
+}
+.chip{
+  pointer-events:auto;
+  background: var(--glass);
+  border:1px solid var(--chip-border);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding:8px 12px;
+  border-radius: 12px;
+  color: var(--fg);
+  box-shadow: 0 6px 20px rgba(0,0,0,.18);
+}
+.chip.pill{ border-radius:999px; color:var(--fg-dim); }
+
+/* 可选的左右半屏可视化（调试用） */
+/*
+.leftZone, .rightZone{
+  position:absolute; top:0; bottom:0; width:50%; opacity:.06; pointer-events:none;
+}
+.leftZone{ left:0; background:#00ffff; }
+.rightZone{ right:0; background:#ff00ff; }
+*/

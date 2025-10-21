@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c10" />
+  <title>触控长按加速示例</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="移动端：长按加速；左半屏左转，右半屏右转；阴影与发光效果。" />
+</head>
+<body>
+  <div class="app safe">
+    <div id="gameLayer">
+      <canvas id="gameCanvas"></canvas>
+      <div id="hud">
+        <div class="chip" id="status">准备就绪</div>
+        <div class="chip pill" id="help">提示：按住任意位置前进，左半屏左转，右半屏右转。</div>
+      </div>
+      <!-- 调试时可打开可视化控制区 -->
+      <!-- <div class="leftZone"></div><div class="rightZone"></div> -->
+    </div>
+  </div>
+  <script defer src="main.js" type="module"></script>
+</body>
+</html>
